@@ -1,0 +1,7 @@
+# macOS-Leichen
+.DS_Store
+
+# Neovim-Reste, die nie ins Repo gehören
+*.swp
+*.swo
+Session.vim
