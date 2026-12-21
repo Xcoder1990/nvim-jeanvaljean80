@@ -6,7 +6,7 @@ vim.pack.add({
 })
 
 require("kanagawa").setup({
-	theme = "wave",         -- wave (Default), dragon oder lotus
+	theme = "wave",         -- wave (default), dragon or lotus
 	functionStyle = { italic = true },
 
 	-- Completion-Popup (vim.lsp.completion) 
@@ -24,9 +24,9 @@ require("kanagawa").setup({
 			PmenuMatch = { fg = colors.theme.syn.fun, bg = ui.bg_p1, bold = true },
 			PmenuMatchSel = { fg = colors.theme.syn.fun, bg = colors.palette.sumiInk6, bold = true },
 
-			-- Floats (K-Hover, Signatur, <C-w>d, which-key) im selben Grau wie
-			-- das Menue statt Kanagawas fast schwarzem NormalFloat. Rahmen
-			-- kommt global ueber winborder (options.lua).
+			-- Floats (K hover, signature, <C-w>d, which-key) in the same grey as
+			-- the menu instead of Kanagawa's almost black NormalFloat. The border
+			-- comes globally from winborder (options.lua).
 			NormalFloat = { fg = ui.fg, bg = ui.bg_p1 },
 			FloatBorder = { fg = colors.palette.sumiInk6, bg = ui.bg_p1 },
 			FloatTitle = { fg = ui.special, bg = ui.bg_p1, bold = true },

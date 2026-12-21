@@ -1,5 +1,5 @@
--- Leader key setup. Kein desc: der Root-Eintrag wird sonst als Popup-Titel angezeigt
--- ("which_key_ignore" wirkt nur bei Kind-Eintraegen, nicht bei Gruppen-Wurzeln).
+-- Leader key setup. No desc: otherwise the root entry is shown as the popup title
+-- ("which_key_ignore" only works on child entries, not on group roots).
 vim.keymap.set({ "n", "x" }, "<Space>", "<Nop>")
 
 -- Redo
@@ -7,7 +7,7 @@ vim.keymap.set("n", "U", "<C-r>", {
    desc = "Redo",
 })
 
--- Clear search highlights + Multicursor (Neovim 0.13, gesetzt mit Q).
+-- Clear search highlights + multicursors (Neovim 0.13, placed with Q).
 vim.keymap.set("n", "<Esc>", function()
    vim.cmd.nohlsearch()
    vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
@@ -53,8 +53,8 @@ end, {
    desc = "Save current file",
 })
 
--- Nur Normal-Modus: im Terminal-Modus wuerde jede Leertaste auf ein
--- moegliches "q" warten (timeoutlen) - Terminal erst mit <Esc> verlassen.
+-- Normal mode only: in terminal mode every space would wait for a
+-- possible "q" (timeoutlen) - leave the terminal with <Esc> first.
 vim.keymap.set("n", "<leader>q", function()
    vim.cmd.quit()
 end, {

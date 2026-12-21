@@ -69,7 +69,7 @@ vim.api.nvim_create_autocmd("WinLeave", {
   end,
 })
 
--- C#: 4 Spaces (dotnet-Konvention). Eine .editorconfig hat vorrang. 
+-- C#: 4 spaces (dotnet convention). An .editorconfig takes precedence.
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("cs_indent", { clear = true }),
   pattern = "cs",

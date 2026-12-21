@@ -12,7 +12,7 @@ vim.pack.add({
 require("neo-tree").setup({
   enable_diagnostics = false,
   default_component_configs = {
-    -- Git-Status als Buchstaben wie bei `git status --short` statt
+    -- Git status as letters like `git status --short` instead of icons
     git_status = {
       symbols = {
         added     = "A",

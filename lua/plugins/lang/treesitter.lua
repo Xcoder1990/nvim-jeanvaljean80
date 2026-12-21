@@ -1,13 +1,13 @@
 -----------------------------------------------------------------------
--- Treesitter: Syntax-Highlighting fuer alle Stream-Sprachen.
+-- Treesitter: syntax highlighting for all stream languages.
 --
--- Neovim bringt nur Parser fuer c, lua, vim, vimdoc, query und markdown
--- mit. Den Rest baut nvim-treesitter beim ersten Start selbst - dafuer
--- braucht es brew "tree-sitter-cli" und einen C-Compiler (Xcode CLT).
+-- Neovim only ships parsers for c, lua, vim, vimdoc, query and markdown.
+-- nvim-treesitter builds the rest on first start - this needs
+-- brew "tree-sitter-cli" and a C compiler (Xcode CLT).
 -----------------------------------------------------------------------
 
--- Nach Plugin-Update muessen die Parser zur Plugin-Version passen.
--- Muss VOR vim.pack.add() stehen, damit auch die Erst-Installation greift.
+-- After a plugin update the parsers must match the plugin version.
+-- Must come BEFORE vim.pack.add() so the first install triggers it too.
 vim.api.nvim_create_autocmd("PackChanged", {
   group = vim.api.nvim_create_augroup("treesitter_update", { clear = true }),
   desc = "nvim-treesitter: Parser nach Update aktualisieren",
@@ -38,11 +38,11 @@ local parsers = {
   "css",
 }
 
--- No-op fuer bereits installierte Parser, laeuft asynchron.
+-- No-op for parsers that are already installed; runs asynchronously.
 require("nvim-treesitter").install(parsers)
 
--- Highlighting einschalten, sobald ein Parser fuer den Filetype da ist.
--- pcall: direkt nach dem ersten Start kann der Parser noch fehlen.
+-- Start highlighting as soon as a parser for the filetype exists.
+-- pcall: right after the first start the parser may still be missing.
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
   desc = "Treesitter-Highlighting starten",

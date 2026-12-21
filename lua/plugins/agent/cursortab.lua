@@ -1,7 +1,7 @@
--- Build-Hook: der Go-Server muss zum Lua-Teil passen. Nach Install/Update
--- (:packupdate) wird er neu gebaut - sonst laeuft eine veraltete Binary und
--- stirbt mit "invalid config JSON" (so passiert beim Breaking Release 1724c38).
--- Muss VOR vim.pack.add() stehen, damit auch die Erst-Installation greift.
+-- Build hook: the Go server must match the Lua side. It is rebuilt after
+-- install/update (:packupdate) - otherwise a stale binary keeps running and
+-- dies with "invalid config JSON" (happened with breaking release 1724c38).
+-- Must come BEFORE vim.pack.add() so the first install triggers it too.
 vim.api.nvim_create_autocmd("PackChanged", {
 	group = vim.api.nvim_create_augroup("cursortab_build", { clear = true }),
 	desc = "cursortab: Go-Server nach Install/Update neu bauen",
@@ -29,11 +29,11 @@ vim.pack.add({
 	},
 })
 
--- Exit-Race umgehen (upstream-Bug): der Plugin-Start laedt den Go-Daemon per
--- vim.defer_fn + jobstart nach. Beendet man nvim in dem Fenster (headless mit
--- '-c qa', Skripte, CI), koennen sich Prozess-Erzeugung und Shutdown in die
--- Quere kommen -> nvim faehrt nie hoch. In headless-Modus den Daemon daher
--- erst gar nicht starten; interaktive Nutzung bleibt unveraendert.
+-- Work around an exit race (upstream bug): the plugin starts the Go daemon
+-- later via vim.defer_fn + jobstart. If nvim quits within that window
+-- (headless with '-c qa', scripts, CI), process spawn and shutdown can
+-- collide -> nvim never exits. So in headless mode the daemon is not started
+-- at all; interactive use is unchanged.
 if vim.tbl_contains(vim.v.argv, "--headless") then
 	return
 end
@@ -45,13 +45,13 @@ require("cursortab").setup({
 
 	provider = {
 		type = "zeta-2.1",
-		-- omlx laeuft lokal auf dem Mac. Anderer Host/Port: export OMLX_URL
+		-- omlx runs locally on the Mac. Different host/port: export OMLX_URL
 		-- in ~/.zshenv.
 		url = os.getenv("OMLX_URL") or "http://127.0.0.1:8000",
-		-- Nur der VAR-NAME steht hier - den Wert holt das Plugin per getenv
-		-- aus der Shell. Der Key gehoert NIE in dieses Repo (Stream!).
+		-- Only the VARIABLE NAME lives here - the plugin reads the value from
+		-- the shell via getenv. The key NEVER goes into this repo (stream!).
 		api_key_env = "OMLX_API_KEY",
-		-- Muss exakt dem Modellnamen entsprechen, den omlx anbietet.
+		-- Must match the model name omlx serves exactly.
 		model = "zeta-2.1-oQ8e",
 
 		temperature = 0.0,
@@ -62,12 +62,12 @@ require("cursortab").setup({
 	keymaps = {
 		accept = "<Tab>",
 		partial_accept = "<S-Tab>",
-		-- Kein Einzel-Trigger: Vorschlaege kommen automatisch (behavior unten).
+		-- No manual trigger: suggestions appear automatically (see behavior below).
 		trigger = false,
 	},
 
 	behavior = {
-		-- Vorschlag nach 100ms Tipp-Pause.
+		-- Suggest after a 100ms typing pause.
 		idle_completion_delay = 100,
 		text_change_debounce = 100,
 		max_visible_lines = 12,
@@ -110,10 +110,10 @@ require("cursortab").setup({
 	},
 })
 
--- Boot-Default AN: Vorschlaege sind ab Start aktiv.
--- Der Schalter lebt Lua-seitig im Plugin (race-frei, auch wenn der
--- Daemon-Prozess noch hochfaehrt). pcall, weil das Modul je nach
--- Plugin-Version fehlen kann. Ein Umschalt-Keymap gibt es derzeit nicht.
+-- Boot default ON: suggestions are active from startup.
+-- The switch lives on the plugin's Lua side (race-free, even while the
+-- daemon process is still starting). pcall because the module may be
+-- missing depending on the plugin version. There is no toggle keymap yet.
 pcall(function()
 	require("cursortab.daemon").set_enabled(true)
 end)

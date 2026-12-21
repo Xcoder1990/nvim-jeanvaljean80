@@ -52,7 +52,7 @@ wk.setup({
    },
 
    spec = {
-      -- Titel des Popups fuer die <leader>
+      -- Popup title for <leader>
       { "<leader>",  group = "General" },
       { "<leader>c", group = "Code",        icon = { icon = icon.code, color = "orange" } },
       { "<leader>f", group = "Find",        icon = { icon = icon.find, color = "green" } },

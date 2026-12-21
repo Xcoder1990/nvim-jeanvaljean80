@@ -1,15 +1,15 @@
 local M = {}
 
 -----------------------------------------------------------------------
--- Diagnosen nativ (vim.diagnostic, Neovim 0.11+) - kein Plugin.
+-- Native diagnostics (vim.diagnostic, Neovim 0.11+) - no plugin.
 --
--- Leiste links: E/W/I/H zeigt, WO etwas ist. Die Meldung steht nur fuer
--- die Cursorzeile rechts am Zeilenende (virtual_text) - es werden keine
--- Zeilen eingeschoben, der Code springt nicht. Lange Meldungen: <C-w>d.
--- Waehrend des Tippens im Insert-Modus wird nichts aktualisiert.
+-- Sign column: E/W/I/H shows WHERE something is. The message is shown only
+-- for the cursor line, at the end of the line (virtual_text) - no lines are
+-- inserted, so the code never jumps. Long messages: <C-w>d.
+-- Nothing is updated while typing in insert mode.
 --
--- Tasten (Neovim-Standard): ]d / [d naechste/vorige Diagnose,
--- <C-w>d Meldung als Fenster, <leader>lx Liste, <leader>lt Ruhe-Modus.
+-- Keys (Neovim defaults): ]d / [d next/previous diagnostic,
+-- <C-w>d message in a window, <leader>lx list, <leader>lt quiet mode.
 -----------------------------------------------------------------------
 
 vim.diagnostic.config({
@@ -22,11 +22,11 @@ vim.diagnostic.config({
   float = { border = "rounded", source = true },
 })
 
---- Öffentliche API: "Ruhe-Modus" - schaltet ALLE Diagnose-Anzeigen an/aus
---- (Meldungen, Zeichen in der Leiste, Unterstreichungen), global fuer
---- alle Buffer. Erstmal nur tippen, spaeter Warnungen wieder einblenden.
---- clangd/nvim-lint laufen weiter - beim Einschalten ist sofort alles aktuell.
---- keymaps.lua ruft genau das hier über require("plugins.lang.diagnostic").toggle() auf.
+--- Public API: "quiet mode" - toggles ALL diagnostic display
+--- (messages, signs, underlines) globally for all buffers. Type first,
+--- bring the warnings back later. The language servers keep running, so
+--- everything is up to date as soon as it is turned back on.
+--- keymaps.lua calls this via require("plugins.lang.diagnostic").toggle().
 function M.toggle()
   local enable = not vim.diagnostic.is_enabled()
   vim.diagnostic.enable(enable)

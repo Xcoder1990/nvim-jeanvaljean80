@@ -5,8 +5,8 @@ vim.pack.add({
 })
 
 require("ibl").setup({
-  -- Kein Scope: sonst unterstreicht ibl den Blockanfang (horizontaler Strich
-  -- unter z.B. "int main()") und hebt die Linie des aktuellen Blocks hervor.
-  -- Uebrig bleiben nur die dezenten Einrueckungslinien.
+  -- No scope: otherwise ibl underlines the start of the block (a horizontal
+  -- line under e.g. "int main()") and highlights the current block's guide.
+  -- Only the subtle indent guides remain.
   scope = { enabled = false },
 })
