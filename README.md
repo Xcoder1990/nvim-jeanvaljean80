@@ -6,6 +6,8 @@ KI-Vorschläge wie in IntelliJ über [cursortab](https://github.com/cursortab/cu
 
 Bewusst **nicht** enthalten: Debugger, Formatter, Build-Tools. Gebaut wird im Terminal.
 
+![Neovim mit neo-tree und einer C#-Datei aus einem Blazor-Projekt](assets/screenshot.png)
+
 ## Voraussetzungen
 
 - macOS auf Apple Silicon (omlx braucht MLX)
